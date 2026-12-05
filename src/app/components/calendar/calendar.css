@@ -927,11 +927,48 @@ input[type="time"]:focus-within {
     }
 
     .calendar-card-body-day {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         min-height: 110px;
         padding: 12px 8px;
         font-size: 1.25em;
+        cursor: pointer;
+        z-index: 0;
+        transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .calendar-card-body-day.empty {
+        cursor: default;
+    }
+
+    .calendar-card-body-day.empty:hover {
+        background-color: #f1dfccba;
+        position: relative;
+        z-index: 1;
+    }
+
+    .calendar-card-body-day:not(.empty)::before {
+        content: "";
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: transparent;
+        z-index: -1;
+        transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .calendar-card-body-day:not(.empty):hover {
+        background-color: #f1dfccba;
+        color: #ffffff;
+        position: relative;
+        z-index: 1;
+    }
+
+    .calendar-card-body-day:not(.empty):hover::before {
+        background-color: #582C0E;
+        transform: scale(1.04);
     }
 }

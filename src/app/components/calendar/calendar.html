@@ -75,7 +75,7 @@
       </div>
       <div class="calendar-card-body">
         @for (day of days; track $index) {
-          <div class="calendar-card-body-day">
+          <div class="calendar-card-body-day" [class.empty]="day === null">
             @if (day !== null) {
               {{ day }}
             }
