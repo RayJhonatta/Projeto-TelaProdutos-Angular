@@ -1,34 +1,87 @@
 <div class="calendar-container">
-    <h1 class="title-calendar"> 
-        <span class="material-icons icons-calendar-container">calendar_month</span>
-        Calendário
-      </h1>
-      <span class="paragraph-calendar">Visualize suas tarefas por dia e mantenha sua rotina organizada.</span>
-      <div class="container-study-time">
-        <div class="header-container-study-time">
-          <span class="material-icons icons-timer-container">timer</span>
-          <h3 class="title-study-time">Registrar tempo de estudo</h3>
-        </div>
-          <div class="time-fields">
-            <label for="">Horário Inicial:</label>
-            <input type="time" name="" id="" value="00:00">
-          </div>
-          <div class="time-fields">
-            <label for="">Horário Final:</label>
-            <input type="time" name="" id="" value="00:00">
-          </div>
-          <button class="button-time">Adicionar Hora</button>
+  <h1 class="title-calendar">
+    <span class="material-icons icons-calendar-container">calendar_month</span>
+    Calendário
+  </h1>
+  <span class="paragraph-calendar">Visualize suas tarefas por dia e mantenha sua rotina organizada.</span>
+
+  <div class="container-study-time">
+    <div class="header-container-study-time">
+      <span class="material-icons icons-timer-container">timer</span>
+      <h3 class="title-study-time">Registrar tempo de estudo</h3>
+    </div>
+    <div class="time-fields">
+      <label for="">Horário Inicial:</label>
+      <input type="time" name="" id="" value="00:00">
+    </div>
+    <div class="time-fields">
+      <label for="">Horário Final:</label>
+      <input type="time" name="" id="" value="00:00">
+    </div>
+    <button class="button-time">Adicionar Hora</button>
+  </div>
+
+  <div class="container-study-time-two">
+    <div class="header-container-study-time-two">
+      <span class="material-icons icons-list-container">list_alt</span>
+      <h3 class="title-study-time">Horas registradas</h3>
+    </div>
+    <div class="body-list">
+      <span class="message-timestamp">Nenhuma horário registrado no momento.</span>
+      <div class="total-message-of-the-day">
+        <span class="daily-total">Total do dia:</span>
       </div>
-      <div class="container-study-time-two">
-        <div class="header-container-study-time-two">
-          <span class="material-icons icons-list-container">list_alt</span>
-          <h3 class="title-study-time">Horas registradas</h3>
-        </div>
-        <div class="body-list">
-          <span class="message-timestamp">Nenhuma horário registrado no momento.</span>
-          <div class="total-message-of-the-day">
-            <span class="daily-total">Total do dia:</span>
-          </div>
-        </div>
+    </div>
+  </div>
+
+  <div class="calendar-wrapper">
+    <div class="calendar-toolbar">
+      <div class="calendar-period-selects">
+        <select name="month" id="calendar-month">
+          <option value="0">Janeiro</option>
+          <option value="1">Fevereiro</option>
+          <option value="2">Março</option>
+          <option value="3">Abril</option>
+          <option value="4" selected>Maio</option>
+          <option value="5">Junho</option>
+          <option value="6">Julho</option>
+          <option value="7">Agosto</option>
+          <option value="8">Setembro</option>
+          <option value="9">Outubro</option>
+          <option value="10">Novembro</option>
+          <option value="11">Dezembro</option>
+        </select>
+
+        <select name="year" id="calendar-year">
+          <option value="2024">2024</option>
+          <option value="2025" selected>2025</option>
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+        </select>
       </div>
+
+      <select name="view-mode" id="calendar-view-mode">
+        <option value="week">Semana</option>
+        <option value="month" selected>Mês</option>
+        <option value="year">Ano</option>
+      </select>
+    </div>
+
+    <div class="calendar-card">
+      <div class="calendar-card-header">
+        @for (NameOfTheWeek of DaysOfTheWeek; track NameOfTheWeek) {
+          <div class="calendar-card-header-day"> {{ NameOfTheWeek }} </div>
+        }
+      </div>
+      <div class="calendar-card-body">
+        @for (day of days; track $index) {
+          <div class="calendar-card-body-day">
+            @if (day !== null) {
+              {{ day }}
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
 </div>

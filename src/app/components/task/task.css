@@ -1147,9 +1147,11 @@
 
     .button-add-task {
         display: flex;
-        align-self: flex-end;
-        margin-right: -900px;
-        margin-top: -170px;
+        justify-content: flex-end;
+        width: 78vw;
+        margin-top: 0;
+        transform: translate(-15px, -172px);
+        margin-bottom: -50px;
     }
 
     .button {
@@ -1164,7 +1166,7 @@
     }
 
     .body-task {
-        transform: translate(-5px, 120px);
+        transform: translate(-5px, 10px);
         width: 78vw;
     }
 
@@ -1197,7 +1199,7 @@
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        transform: translate(-5px, 140px)
+        transform: translate(-5px, 30px);
     }
 
     .pagination-info {
@@ -1205,7 +1207,7 @@
     }
 
     .info-box {
-        transform: translate(-5px, 150px);
+        transform: translate(-5px, 40px);
         width: 78vw;
         height: 50px;
     }
